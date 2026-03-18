@@ -1,11 +1,11 @@
 # Task Generator with Google Reminders
 
-A simple MVP app that converts natural-language prompts into structured task data, lets you review/edit it, and then creates:
+This is a small MVP that takes a natural-language prompt, turns it into structured task data, lets you review/edit it, and then creates:
 
 - a Google Calendar event
 - a Google Task
 
-The frontend and backend run from the same origin (`http://localhost:5000`) for easy local development.
+The frontend and backend run on the same origin (`http://localhost:5000`) so local setup stays simple.
 
 ## Features
 
@@ -104,9 +104,9 @@ Open:
 - `POST /api/parse`
 - `POST /api/sync-google` (requires authenticated session)
 
-## Notes
+## Before You Run
 
-- `backend/.env` is ignored by git.
-- Do not commit real API keys or OAuth secrets.
-- If OAuth callback/login fails, verify your Google Cloud OAuth redirect URI matches:
+- Keep your real API keys and OAuth secrets only in `backend/.env`.
+- `backend/.env` is ignored by git, so it will not be pushed.
+- In Google Cloud Console, set OAuth redirect URI to:
   - `http://localhost:5000/auth/google/callback`
