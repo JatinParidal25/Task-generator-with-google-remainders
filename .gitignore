@@ -1,0 +1,19 @@
+# Node modules
+backend/node_modules/
+
+# Environment files
+backend/.env
+
+# Database and local runtime artifacts
+backend/dev.db
+backend/data/*.sqlite
+backend/data/*.sqlite-journal
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS/Editor
+.DS_Store
+Thumbs.db
+.vscode/

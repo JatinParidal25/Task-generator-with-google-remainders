@@ -1,0 +1,136 @@
+:root {
+  --bg: #f6f6ef;
+  --card: #fffdf7;
+  --text: #1f1b16;
+  --accent: #1f6f5d;
+  --accent-2: #0f4a3d;
+  --muted: #7a6f63;
+  --border: #e4ddd2;
+  --danger: #9a2f1a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 10% 10%, #efe5cf 0, transparent 40%),
+    radial-gradient(circle at 90% 90%, #d9efe8 0, transparent 38%), var(--bg);
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.hero p {
+  margin-top: 0.4rem;
+  color: var(--muted);
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem;
+  margin-top: 1rem;
+  box-shadow: 0 8px 20px rgba(10, 20, 20, 0.05);
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  margin-top: 0.9rem;
+}
+
+textarea,
+input {
+  width: 100%;
+  border: 1px solid #cfc3b4;
+  border-radius: 10px;
+  padding: 0.7rem 0.8rem;
+  font: inherit;
+  background: #fff;
+}
+
+.row {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 0.65rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--accent);
+  color: #fff;
+}
+
+button:hover {
+  background: var(--accent-2);
+}
+
+button.secondary {
+  background: #26667e;
+}
+
+button.ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.status {
+  margin-top: 0.8rem;
+  color: var(--muted);
+}
+
+.status.error {
+  color: var(--danger);
+}
+
+.json-box {
+  background: #111;
+  color: #f6f6f6;
+  border-radius: 10px;
+  padding: 0.8rem;
+  overflow-x: auto;
+  min-height: 88px;
+}
+
+.dialog {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  width: min(90vw, 540px);
+  padding: 1rem;
+}
+
+.dialog::backdrop {
+  background: rgba(15, 20, 18, 0.4);
+}
+
+@media (max-width: 640px) {
+  .hero h1 {
+    font-size: 1.6rem;
+  }
+
+  .card {
+    padding: 0.85rem;
+  }
+}

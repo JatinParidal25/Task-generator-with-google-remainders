@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Generator</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="hero">
+        <h1>Task Generator</h1>
+        <p>Prompt to Google Calendar + Tasks in one flow.</p>
+      </header>
+
+      <section class="card">
+        <label for="promptInput">Prompt</label>
+        <textarea
+          id="promptInput"
+          placeholder="Example: Remind me to submit project report tomorrow at 9 AM"
+          rows="5"
+        ></textarea>
+
+        <div class="row">
+          <button id="parseBtn" type="button">1. Parse Prompt</button>
+          <button id="loginBtn" type="button" class="secondary">
+            Login with Google
+          </button>
+          <button id="checkAuthBtn" type="button" class="ghost">
+            Check Auth
+          </button>
+        </div>
+
+        <p id="statusText" class="status">Ready.</p>
+      </section>
+
+      <section class="card">
+        <h2>Parsed JSON</h2>
+        <pre id="parsedJson" class="json-box">{}</pre>
+      </section>
+    </main>
+
+    <dialog id="confirmDialog" class="dialog">
+      <form id="confirmForm" method="dialog">
+        <h3>Review / Edit Task Data</h3>
+
+        <label for="titleInput">Title</label>
+        <input id="titleInput" name="title" type="text" required />
+
+        <label for="targetDateInput">Target Date</label>
+        <input
+          id="targetDateInput"
+          name="targetDate"
+          type="datetime-local"
+          required
+        />
+
+        <label for="timezoneInput">Timezone</label>
+        <input id="timezoneInput" name="timezone" type="text" required />
+
+        <label for="notesInput">Notes</label>
+        <textarea id="notesInput" name="notes" rows="4"></textarea>
+
+        <div class="row">
+          <button type="submit" id="confirmSyncBtn">Confirm & Create</button>
+          <button type="button" id="cancelDialogBtn" class="ghost">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
